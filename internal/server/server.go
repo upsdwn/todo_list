@@ -23,7 +23,8 @@ func NewServer(logger *log.Logger, port int, h *handlers.Handler) *Server {
 	mux.HandleFunc("/api/tasks", h.TasksHandler)
 	mux.HandleFunc("/api/task/done", h.DoneTaskHandler)
 
-	mux.HandleFunc("/api/signin", h.SigninHandler)
+	// TODO if there is time left before the end of the sprint
+	// mux.HandleFunc("/api/signin", h.SigninHandler)
 
 	httpServer := &http.Server{
 		Addr:         fmt.Sprintf("localhost:%d", port),
